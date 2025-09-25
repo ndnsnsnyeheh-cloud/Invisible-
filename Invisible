@@ -1,0 +1,22 @@
+local invisible = false
+
+game:GetService("UserInputService").InputBegan:Connect(function(input)
+    if input.KeyCode == Enum.KeyCode.H then
+        pcall(function()
+            invisible = not invisible
+            local char = game.Players.LocalPlayer.Character
+            
+            if char then
+                for _, v in pairs(char:GetDescendants()) do
+                    if v:IsA("BasePart") then
+                        v.Transparency = invisible and 1 or 0
+                    end
+                end
+            end
+            
+            print(invisible and "✅ مخفي" or "❌ ظاهر")
+        end)
+    end
+end)
+
+print("🎯 اضغط H للتبديل")
